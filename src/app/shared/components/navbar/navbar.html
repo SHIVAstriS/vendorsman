@@ -1,0 +1,156 @@
+<header class="site-header">
+    <div class="nav-shell" (mouseleave)="closeMenu()">
+
+        <!-- NAVBAR -->
+        <nav class="navbar">
+
+            <!-- LOGO -->
+            <a routerLink="/" class="brand">
+                <span class="brand-mark">N</span>
+                <span class="brand-name">NOVA</span>
+            </a>
+
+            <!-- DESKTOP LINKS -->
+            <div class="nav-links">
+
+                <button class="nav-link" [class.active]="activeMenu === 'products'" (mouseenter)="openMenu('products')">
+                    Products
+                </button>
+
+                <button class="nav-link" [class.active]="activeMenu === 'solutions'" (mouseenter)="openMenu('solutions')">
+                    Solutions
+                </button>
+
+                <button class="nav-link" [class.active]="activeMenu === 'developers'" (mouseenter)="openMenu('developers')">
+                    Developers
+                </button>
+
+                <button class="nav-link" [class.active]="activeMenu === 'resources'" (mouseenter)="openMenu('resources')">
+                    Resources
+                </button>
+
+                <a routerLink="/" class="nav-link pricing" (mouseenter)="closeMenu()">
+                    Pricing
+                </a>
+
+            </div>
+
+            <!-- RIGHT ACTIONS -->
+            <div class="nav-actions">
+                <a routerLink="/sign-in" class="sign-in">
+                    Sign in
+                </a>
+
+                <a routerLink="/sign-up" class="get-started">
+                    Get started <span>↗</span>
+                </a>
+            </div>
+
+            <!-- MOBILE TOGGLE -->
+            <button class="mobile-toggle" (click)="toggleMobileMenu()" aria-label="Toggle navigation">
+
+                <span [class.open]="mobileMenuOpen"></span>
+                <span [class.open]="mobileMenuOpen"></span>
+
+            </button>
+
+        </nav>
+
+        <!-- DESKTOP MEGA MENU -->
+        <div class="mega-menu" [class.visible]="activeMenu !== null">
+
+            @if (activeMenu) {
+
+            <div class="mega-content">
+
+                <div class="mega-groups">
+
+                    @for (group of (activeMenu === 'products' ? productGroups : activeMenu === 'solutions' ? solutionGroups : activeMenu === 'developers' ? developerGroups : resourceGroups); track group.heading) {
+
+                    <div class="mega-column">
+
+                        <p class="column-heading">
+                            {{ group.heading }}
+                        </p>
+
+                        @for (item of group.links; track item.name) {
+
+                        <a routerLink="/" class="mega-link" (click)="closeMenu()">
+
+                            <span class="link-icon">
+                                            {{ item.icon }}
+                                        </span>
+
+                            <span class="link-content">
+                                            <strong>{{ item.name }}</strong>
+                                            <small>{{ item.description }}</small>
+                                        </span>
+
+                            <span class="link-arrow">↗</span>
+
+                        </a>
+
+                        }
+
+                    </div>
+
+                    }
+
+                </div>
+
+            </div>
+
+            <div class="mega-footer">
+                <span>Designed for what's next.</span>
+                <a routerLink="/" (click)="closeMenu()">
+                        Explore all →
+                    </a>
+            </div>
+
+            }
+
+        </div>
+
+        <!-- MOBILE MENU -->
+        <div class="mobile-menu" [class.mobile-open]="mobileMenuOpen">
+
+            @for (menu of ['Products', 'Solutions', 'Developers', 'Resources']; track menu) {
+
+            <button class="mobile-link" (click)="toggleMenu(menu.toLowerCase())">
+
+                    {{ menu }}
+
+                    <span>
+                        {{ activeMenu === menu.toLowerCase() ? '−' : '+' }}
+                    </span>
+
+                </button> @if (activeMenu === menu.toLowerCase()) {
+
+            <div class="mobile-submenu">
+
+                @for (group of (menu === 'Products' ? productGroups : menu === 'Solutions' ? solutionGroups : menu === 'Developers' ? developerGroups : resourceGroups); track group.heading) { @for (item of group.links; track item.name) {
+
+                <a routerLink="/" (click)="closeMenu(); mobileMenuOpen = false">
+                                    {{ item.name }}
+                                </a> } }
+
+            </div>
+
+            } }
+
+            <a routerLink="/" class="mobile-link">
+                Pricing
+            </a>
+
+            <div class="mobile-actions">
+                <a routerLink="/sign-in">Sign in</a>
+
+                <a routerLink="/sign-up" class="get-started">
+                    Get started ↗
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</header>
